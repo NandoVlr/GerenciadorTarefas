@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistema de Tarefas</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topo">
+        <h1>Sistema de Tarefas</h1>
+
+        <button class="btn-dark" id="toggleDark">
+            🌙 Dark Mode
+        </button>
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard">
+
+        <div class="card-dashboard">
+            <h2 id="total">0</h2>
+            <p>Total</p>
+        </div>
+
+        <div class="card-dashboard pendente-card">
+            <h2 id="pendentes">0</h2>
+            <p>Pendentes</p>
+        </div>
+
+        <div class="card-dashboard andamento-card">
+            <h2 id="andamento">0</h2>
+            <p>Andamento</p>
+        </div>
+
+        <div class="card-dashboard concluida-card">
+            <h2 id="concluidas">0</h2>
+            <p>Concluídas</p>
+        </div>
+
+    </div>
+
+    <!-- FORM -->
+
+    <div class="card">
+
+        <div class="busca">
+            <input id="busca" placeholder="Buscar tarefa...">
+            <button onclick="limparFiltros()">
+                Limpar
+            </button>
+        </div>
+
+        <div class="filtros">
+
+            <select id="filtroPrioridade" onchange="buscarComFiltros()">
+                <option value="">Todas as prioridades</option>
+                <option value="ALTA">ALTA</option>
+                <option value="MEDIA">MEDIA</option>
+                <option value="BAIXA">BAIXA</option>
+            </select>
+
+            <select id="filtroStatus" onchange="buscarComFiltros()">
+                <option value="">Todos os status</option>
+                <option value="PENDENTE">PENDENTE</option>
+                <option value="ANDAMENTO">ANDAMENTO</option>
+                <option value="CONCLUIDA">CONCLUIDA</option>
+            </select>
+
+        </div>
+
+        <div class="form-grid">
+
+            <input id="titulo" placeholder="Título">
+
+            <select id="prioridade">
+                <option>ALTA</option>
+                <option>MEDIA</option>
+                <option>BAIXA</option>
+            </select>
+
+            <input id="descricao"
+                   class="full"
+                   placeholder="Descrição">
+
+            <select id="status" class="full">
+                <option>PENDENTE</option>
+                <option>ANDAMENTO</option>
+                <option>CONCLUIDA</option>
+            </select>
+
+        </div>
+
+        <div class="botoes">
+            <button class="btn-salvar" onclick="salvar()">
+                Salvar
+            </button>
+
+            <button class="btn-cancelar"
+                    onclick="cancelarEdicao()">
+                Cancelar
+            </button>
+        </div>
+
+    </div>
+
+    <!-- LISTA -->
+
+    <div id="lista" class="lista-tarefas"></div>
+
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
